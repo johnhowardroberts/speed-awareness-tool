@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, #e74c3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+}
+
+/* Controls Panel */
+.controls-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.controls-panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #2ecc71;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.input-with-unit {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.input-with-unit input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 15px;
+    font-size: 1.2rem;
+    color: #fff;
+    outline: none;
+}
+
+.input-with-unit .unit {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #888;
+    font-size: 0.9rem;
+}
+
+select {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+}
+
+select option {
+    background: #1a1a2e;
+}
+
+.journey-info {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.info-label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.info-value {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+/* Speedometer Section */
+.speedometer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.speedometer-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+#speedometer {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+.drag-instruction {
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+/* Results Panel */
+.results-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.results-panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #e74c3c;
+}
+
+.result-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.result-card:hover {
+    transform: translateX(5px);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.result-icon {
+    font-size: 2rem;
+    width: 50px;
+    text-align: center;
+}
+
+.result-content {
+    flex: 1;
+}
+
+.result-label {
+    display: block;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.result-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.result-unit {
+    display: block;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.time-saved .result-value {
+    color: #f39c12;
+}
+
+.speed-over .result-value {
+    color: #e74c3c;
+}
+
+.speed-over.safe .result-value {
+    color: #2ecc71;
+}
+
+.risk-increase .result-value {
+    color: #e74c3c;
+}
+
+.risk-increase.safe .result-value {
+    color: #2ecc71;
+}
+
+/* Maths Explanation */
+.maths-explanation {
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.maths-explanation h3 {
+    color: #2ecc71;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.maths-explanation p {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.maths-explanation .formula {
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 0.9rem;
+    color: #f39c12;
+}
+
+/* Warning Message */
+.warning-message {
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(192, 57, 43, 0.2));
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.warning-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.warning-message p {
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fact-box {
+    background: rgba(52, 152, 219, 0.15);
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fact-box h3 {
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.fact-box p {
+    color: #bbb;
+}
+
+.credits {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.result-card.highlight {
+    animation: pulse 0.5s ease-in-out;
+}
+
+/* Needle cursor states */
+#needle-group {
+    cursor: grab;
+}
+
+#needle-group:active {
+    cursor: grabbing;
+}
